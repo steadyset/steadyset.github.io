@@ -8,7 +8,7 @@ function pack(content) {
   const bytes = Buffer.alloc(content.length + 4);
   bytes.set(content);
   bytes.writeUInt32BE(crc32(Buffer.from(content)), content.length);
-  return bytes.toString("base64url");
+  return bytes.toString("base64url").replace(/.{64}(?=.)/g, "$&-");
 }
 
 const reads = (content) => () => readWorkouts(pack(content));
@@ -31,6 +31,14 @@ test("a custom exercise shows the name the sender gave it, without hidden charac
   assert.equal(routine.exercises[0].rest, null);
 });
 
+test("a long link needs a dash after every 64 characters", () => {
+  const exercise = [0, 9, ...Buffer.from("Sled Push"), 7, 3, 3, 8, 4, 0xb5, 1];
+  const packed = pack([1, 1, 4, ...Buffer.from("Push"), 0, 40, ...Array(40).fill(exercise).flat()]);
+  assert.equal(packed[64], "-");
+  assert.equal(readWorkouts(packed)[0].exercises.length, 40);
+  assert.throws(() => readWorkouts(`${packed.slice(0, 64)}A${packed.slice(65)}`), unreadable);
+});
+
 test("a link that was cut or changed is refused", () => {
   const packed = "AQEEUHVzaAIBAQMIBLUBPvOlkQ";
   for (let index = 0; index < packed.length - 1; index++) {
@@ -38,13 +46,13 @@ test("a link that was cut or changed is refused", () => {
     assert.throws(() => readWorkouts(packed.slice(0, index)), unreadable);
     assert.throws(() => readWorkouts(changed), unreadable);
   }
-  assert.throws(() => readWorkouts("A".repeat(2001)), unreadable);
+  assert.throws(() => readWorkouts("A".repeat(1901)), unreadable);
 });
 
 // The same cases as SharedWorkoutsPackingTests.swift, so the page and the app refuse the same links.
 test("one value the app would refuse rejects the whole link", () => {
   const cases = [
-    [1, 0], [1, 21], [1, 1, 1, 65, 2, 0], [1, 1, 1, 65, 2, 41], [1, 1, 0, 2, 1, 1, 3, 8, 4, 0],
+    [1, 0], [1, 8], [1, 1, 1, 65, 2, 0], [1, 1, 1, 65, 2, 41], [1, 1, 0, 2, 1, 1, 3, 8, 4, 0],
     [1, 1, 9, 65], [1, 1, 1, 0xff, 2, 1, 1, 3, 8, 4, 0], [1, 1, 1, 65, 0x80, 1, 1, 1, 3, 8, 4, 0],
     [1, 1, 1, 65, 2, 1, 1, 0, 8, 4, 0], [1, 1, 1, 65, 2, 1, 1, 21, 8, 4, 0], [1, 1, 1, 65, 2, 1, 1, 3, 0, 4, 0],
     [1, 1, 1, 65, 2, 1, 1, 3, 8, 93, 0], [1, 1, 1, 65, 2, 1, 1, 3, 8, 4, 0x92, 0x1c],

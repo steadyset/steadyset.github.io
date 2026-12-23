@@ -5,7 +5,7 @@ import { exercises, muscleGroups, equipment } from "./library.js";
 const version = 1;
 const checksumLength = 4;
 const limits = {
-  characters: 2000, routines: 20, exercises: 40, name: 100, sets: 20, reps: 100, rest: 3600,
+  characters: 1900, routines: 7, exercises: 40, name: 100, sets: 20, reps: 100, rest: 3600,
 };
 
 /** Why a link can't be shown: "unreadable" or "newerVersion". */
@@ -102,12 +102,20 @@ function readRoutine(reader) {
   return { name, weekdays, exercises: reader.list(limits.exercises, () => readExercise(reader)) };
 }
 
+/** `packed` without the dash after every 64 characters, which keeps Messages from cutting the link. */
+function withoutLinkBreaks(packed) {
+  const lines = packed.match(/.{1,65}/g);
+  require(lines.every((line) => line.length < 65 || line.endsWith("-")));
+  return lines.map((line) => line.slice(0, 64)).join("");
+}
+
 /** The routines in the part of a link after `#`. Weekdays count from Sunday, 0. */
 export function readWorkouts(packed) {
   require(packed.length <= limits.characters && /^[\w-]+$/.test(packed));
+  const unbroken = withoutLinkBreaks(packed);
   let bytes;
   try {
-    const text = atob(packed.replaceAll("-", "+").replaceAll("_", "/"));
+    const text = atob(unbroken.replaceAll("-", "+").replaceAll("_", "/"));
     bytes = Uint8Array.from(text, (character) => character.charCodeAt(0));
   } catch {
     throw new LinkError("unreadable");
