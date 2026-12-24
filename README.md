@@ -1,7 +1,22 @@
 # steadyset.github.io
 
-The web page behind workout links from [SteadySet](https://github.com/keeganirish/SteadySet), a free
-strength tracker for iPhone. Someone without the app sees the shared workout here.
+The website of [SteadySet](https://github.com/keeganirish/SteadySet), a free strength tracker for
+iPhone. GitHub Pages publishes `main` at https://steadyset.github.io.
+
+| Path | Page |
+|---|---|
+| `/` | Home |
+| `/privacy/` | Privacy policy |
+| `/safety/` | Health and safety |
+| `/support/` | Support |
+| `/workout/` | A workout shared from the app |
+
+The app and its App Store listing link to these addresses, so they must not change. Update the
+privacy policy, and its date, before releasing an app version that handles data differently.
+
+## Shared workouts
+
+Someone without the app sees a shared workout at `/workout/`.
 
 The workout is stored in the link after `#`. Browsers don't send that part to the server, so the
 page reads it in the visitor's browser and the website never receives it. The format is described in
