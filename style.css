@@ -7,6 +7,9 @@
   --surface: #ffffff;
   --text: #121413;
   --secondary: #5d635f;
+  --banner: linear-gradient(#246b55, #1a5241);
+  --on-banner: #f6f5f1;
+  --line: #dfe0da;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -17,6 +20,7 @@
     --surface: #1b1d1c;
     --text: #f1f1ec;
     --secondary: #9ea5a0;
+    --line: #2b2e2c;
   }
 }
 
@@ -25,8 +29,7 @@
 }
 
 body {
-  max-width: 42rem;
-  margin: 0 auto;
+  margin: 0;
   padding: 1.5rem 1.25rem 3rem;
   background: var(--background);
   color: var(--text);
@@ -162,8 +165,203 @@ h2 {
   opacity: 0.7;
 }
 
+/* Buttons in a banner repeat links found further down, so phones leave them out. */
+.actions {
+  display: none;
+}
+
 footer {
   margin-top: 2.5rem;
   color: var(--secondary);
   font-size: 0.875rem;
+}
+
+/* Tablets and computers. Bands run edge to edge, and what is in them lines up on every page. */
+@media (min-width: 44rem) {
+  :root {
+    --edge: max(2rem, calc(50% - 38rem));
+    --label-column: clamp(13rem, 28vw, 26rem);
+    /* Grows the whole layout on large monitors, and still follows the browser's text size. */
+    font-size: clamp(100%, 62.5% + 0.42vw, 150%);
+  }
+
+  body {
+    padding: 0 0 3rem;
+  }
+
+  header {
+    gap: 0.25rem;
+    padding: 0.75rem var(--edge);
+  }
+
+  header a:not(.brand) {
+    padding: 0.5rem 1rem;
+    border-radius: 1.25rem;
+    color: var(--text);
+    font-weight: 500;
+    text-decoration: none;
+  }
+
+  header a[aria-current] {
+    background: var(--surface);
+  }
+
+  .banner {
+    padding: 4rem var(--edge);
+    background: url("banner-ring.svg") right max(2rem, 50vw - 38rem) center / 22rem no-repeat, var(--banner);
+    color: var(--on-banner);
+  }
+
+  .banner h1 {
+    margin: 0;
+    font-size: clamp(2.75rem, 5vw, 3.75rem);
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+  }
+
+  .banner p {
+    max-width: 44rem;
+    margin: 1rem 0 0;
+    font-size: 1.1875rem;
+  }
+
+  .banner .date {
+    color: inherit;
+    font-size: 1rem;
+  }
+
+  .banner .summary {
+    padding: 0;
+    background: none;
+  }
+
+  .banner .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.75rem;
+    font-size: 1rem;
+  }
+
+  .button {
+    margin: 0;
+    transition: transform 100ms ease-out;
+  }
+
+  .button:active {
+    opacity: 1;
+    transform: scale(0.97);
+  }
+
+  .banner .button {
+    background: var(--on-banner);
+    color: #1a5241;
+  }
+
+  .banner .button + .button {
+    background: rgb(246 245 241 / 10%);
+    color: var(--on-banner);
+  }
+
+  /* Headings sit beside their text, which fills the width and keeps lines short enough to read. */
+  .page section {
+    display: flow-root;
+    margin: 0 var(--edge);
+    padding: 2.25rem 0 2.25rem var(--label-column);
+    font-size: 1.0625rem;
+  }
+
+  .page section + section {
+    border-top: 1px solid var(--line);
+  }
+
+  .page section h2 {
+    float: left;
+    width: calc(var(--label-column) - 2.5rem);
+    margin: 0 0 0 calc(-1 * var(--label-column));
+  }
+
+  .page section > :nth-child(2) {
+    margin-top: 0;
+  }
+
+  .shared {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    align-items: start;
+    gap: 1.25rem 3rem;
+    padding: 2.5rem var(--edge) 0;
+  }
+
+  #workouts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+    gap: 1.25rem;
+  }
+
+  /* A week of workouts needs the full width, so the note about the app moves below it. */
+  .shared:has(.card + .card) {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 2.5rem;
+  }
+
+  .shared .card,
+  #app {
+    margin: 0;
+  }
+
+  .shared .card {
+    padding: 1.5rem;
+  }
+
+  #app p {
+    max-width: 44rem;
+  }
+
+  #app .button {
+    margin-top: 0.75rem;
+  }
+
+  footer {
+    padding: 0 var(--edge);
+  }
+}
+
+@media (min-width: 44rem) and (hover: hover) {
+  header a:not(.brand):hover {
+    background: var(--surface);
+  }
+
+  .button:hover {
+    filter: brightness(1.08);
+  }
+}
+
+@media (min-width: 44rem) and (min-height: 40rem) {
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    background: color-mix(in srgb, var(--background) 80%, transparent);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    backdrop-filter: blur(20px) saturate(180%);
+  }
+
+  html {
+    scroll-padding-top: 4.5rem;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  header {
+    background: var(--background);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
 }
