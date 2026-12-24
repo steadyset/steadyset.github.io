@@ -1,0 +1,118 @@
+/* The home page is wider than the text pages, to fit screenshots side by side. */
+body {
+  max-width: 64rem;
+  overflow-wrap: break-word;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  align-items: center;
+  gap: 2.5rem;
+  padding: 1.5rem 0 4rem;
+}
+
+.hero h1 {
+  margin-top: 1rem;
+  font-size: clamp(2.5rem, 7vw, 4rem);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.lead {
+  max-width: 28rem;
+  margin: 1.25rem 0;
+  font-size: 1.25rem;
+  line-height: 1.45;
+}
+
+.status,
+.features p,
+.more dd {
+  color: var(--secondary);
+}
+
+.phone {
+  display: block;
+  width: min(100%, 18rem);
+  height: auto;
+  margin: 0 auto;
+  border: 0.375rem solid #121413;
+  border-radius: 2.75rem;
+  box-shadow: 0 1rem 2.5rem rgb(18 20 19 / 16%);
+}
+
+.features {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  gap: 1.25rem;
+}
+
+.features section {
+  display: flex;
+  flex-direction: column;
+  padding: 2rem 1.5rem 0;
+  overflow: hidden;
+  border-radius: 1.75rem;
+  background: var(--surface);
+}
+
+.features h2 {
+  margin: 0;
+  font-size: 1.5rem;
+  letter-spacing: -0.015em;
+}
+
+.features p {
+  max-width: 26rem;
+}
+
+/* Shows the top of the phone, so the part each card describes stays large. */
+.crop {
+  height: 24rem;
+  margin-top: auto;
+  padding-top: 1.5rem;
+}
+
+.more {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: 1.5rem 2rem;
+  margin: 1.25rem 0 0;
+}
+
+.more dt {
+  font-weight: 600;
+}
+
+.more dd {
+  margin: 0.125rem 0 0;
+}
+
+main > section > h2 {
+  margin-top: 4rem;
+  font-size: 1.75rem;
+  letter-spacing: -0.02em;
+}
+
+.summary {
+  margin: 4rem 0 0;
+  padding: 2rem 1.5rem;
+  border-radius: 1.75rem;
+}
+
+main > .summary h2 {
+  margin-top: 0;
+}
+
+.summary p {
+  max-width: 40rem;
+}
+
+@media (prefers-color-scheme: dark) {
+  .phone {
+    border-color: #3a3e3c;
+    box-shadow: none;
+  }
+}

@@ -11,6 +11,9 @@ iPhone. GitHub Pages publishes `main` at https://steadyset.github.io.
 | `/support/` | Support |
 | `/workout/` | A workout shared from the app |
 
+The screenshots on the home page are captures of the app with sample data. Replace them when those
+screens change, and add the App Store link once the app is released.
+
 The app and its App Store listing link to these addresses, so they must not change. Update the
 privacy policy, and its date, before releasing an app version that handles data differently.
 
