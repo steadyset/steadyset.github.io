@@ -1,13 +1,15 @@
-/* Colours match Packages/DesignSystem Swatch.swift in the SteadySet repository. */
+/* Colours match Packages/DesignSystem Swatch.swift in the app repository. */
 :root {
   color-scheme: light dark;
+  --edge: max(1.25rem, calc(50% - 38rem));
   --accent: #1f4570;
   --on-accent: #ffffff;
   --background: #f6f5f1;
   --surface: #ffffff;
   --text: #121413;
   --secondary: #5d635f;
-  --banner: linear-gradient(#275688, #18395f);
+  --banner-end: #18395f;
+  --banner: linear-gradient(#275688, var(--banner-end));
   --on-banner: #f6f5f1;
   --line: #dfe0da;
 }
@@ -30,7 +32,7 @@
 
 body {
   margin: 0;
-  padding: 1.5rem 1.25rem 3rem;
+  padding: 0 0 3rem;
   background: var(--background);
   color: var(--text);
   font: 100%/1.55 system-ui, sans-serif;
@@ -41,11 +43,20 @@ header {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.25rem 1.25rem;
+  padding: 0.5rem calc(var(--edge) - 0.5rem) 0.5rem var(--edge);
 }
 
-header a {
-  padding: 0.625rem 0;
+header a:not(.brand) {
+  padding: 0.6875rem 0.5rem;
+  border-radius: 1.5rem;
+  color: var(--text);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+header a[aria-current] {
+  background: var(--surface);
 }
 
 a {
@@ -62,10 +73,11 @@ ul {
 }
 
 h1 {
-  margin: 2.5rem 0 0.5rem;
-  font-size: 2.25rem;
-  line-height: 1.1;
-  letter-spacing: -0.02em;
+  margin: 0;
+  font-size: clamp(2.25rem, 5vw, 3.75rem);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
 }
 
 h2 {
@@ -80,6 +92,7 @@ h2 {
   align-items: center;
   gap: 0.625rem;
   margin-right: auto;
+  padding: 0.375rem 0;
   color: var(--text);
   font-weight: 600;
   text-decoration: none;
@@ -91,19 +104,54 @@ h2 {
   border-radius: 22.5%;
 }
 
-.date {
-  color: var(--secondary);
+/* Bands run edge to edge, and what is in them lines up on every page. */
+.banner {
+  padding: 2.5rem var(--edge);
+  background: url("banner-ring.svg") right -7rem center / 15rem no-repeat, var(--banner);
+  color: var(--on-banner);
 }
 
-.summary {
-  margin: 1.5rem 0;
-  padding: 1rem 1.25rem;
-  border-radius: 1rem;
-  background: var(--surface);
+.banner p {
+  max-width: 44rem;
+  margin: 1rem 0 0;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.banner .actions {
+  margin-top: 1.5rem;
+}
+
+/* Stacked on phones; beside their text on wider screens. */
+.page section {
+  margin: 0 var(--edge);
+  padding: 1.75rem 0;
+}
+
+.page section + section {
+  border-top: 1px solid var(--line);
+}
+
+.page h2 {
+  margin: 0 0 0.5rem;
+}
+
+.shared {
+  display: grid;
+  gap: 2rem;
+  padding: 1.5rem var(--edge) 0;
+}
+
+#workouts {
+  display: grid;
+  gap: 1rem;
 }
 
 .card {
-  margin: 1rem 0;
   padding: 1.125rem 1.25rem;
   border-radius: 1rem;
   background: var(--surface);
@@ -146,37 +194,43 @@ h2 {
   font-variant-numeric: tabular-nums;
 }
 
-#app {
-  margin: 2rem 0;
+#app .button {
+  margin-top: 0.75rem;
 }
 
 .button {
   display: inline-block;
-  margin-top: 0.5rem;
-  padding: 0.75rem 1.5rem;
+  padding: 0.75rem 1.25rem;
   border-radius: 1.5rem;
   background: var(--accent);
   color: var(--on-accent);
   font-weight: 600;
   text-decoration: none;
+  transition: transform 100ms ease-out;
 }
 
 .button:active {
-  opacity: 0.7;
+  transform: scale(0.97);
 }
 
-/* Buttons in a banner repeat links found further down, so phones leave them out. */
-.actions {
-  display: none;
+.banner .button {
+  background: var(--on-banner);
+  color: var(--banner-end);
+}
+
+.banner .button + .button {
+  background: rgb(246 245 241 / 14%);
+  color: var(--on-banner);
 }
 
 footer {
   margin-top: 2.5rem;
+  padding: 0 var(--edge);
   color: var(--secondary);
   font-size: 0.875rem;
 }
 
-/* Tablets and computers. Bands run edge to edge, and what is in them lines up on every page. */
+/* Tablets and computers. */
 @media (min-width: 44rem) {
   :root {
     --edge: max(2rem, calc(50% - 38rem));
@@ -185,94 +239,40 @@ footer {
     font-size: clamp(100%, 62.5% + 0.42vw, 150%);
   }
 
-  body {
-    padding: 0 0 3rem;
-  }
-
   header {
     gap: 0.25rem;
     padding: 0.75rem var(--edge);
   }
 
   header a:not(.brand) {
-    padding: 0.5rem 1rem;
-    border-radius: 1.25rem;
-    color: var(--text);
-    font-weight: 500;
-    text-decoration: none;
-  }
-
-  header a[aria-current] {
-    background: var(--surface);
+    padding-inline: 1rem;
+    font-size: 1rem;
   }
 
   .banner {
     padding: 4rem var(--edge);
-    background: url("banner-ring.svg") right max(2rem, 50vw - 38rem) center / 22rem no-repeat, var(--banner);
-    color: var(--on-banner);
-  }
-
-  .banner h1 {
-    margin: 0;
-    font-size: clamp(2.75rem, 5vw, 3.75rem);
-    line-height: 1.05;
-    letter-spacing: -0.03em;
-  }
-
-  .banner p {
-    max-width: 44rem;
-    margin: 1rem 0 0;
-    font-size: 1.1875rem;
-  }
-
-  .banner .date {
-    color: inherit;
-    font-size: 1rem;
-  }
-
-  .banner .summary {
-    padding: 0;
-    background: none;
-  }
-
-  .banner .actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.75rem;
-    margin-top: 1.75rem;
-    font-size: 1rem;
+    background-position: right max(2rem, 50vw - 38rem) center, 0 0;
+    background-size: 22rem, auto;
   }
 
   .button {
-    margin: 0;
-    transition: transform 100ms ease-out;
+    padding-inline: 1.5rem;
   }
 
-  .button:active {
-    opacity: 1;
-    transform: scale(0.97);
+  .banner p {
+    font-size: 1.1875rem;
   }
 
-  .banner .button {
-    background: var(--on-banner);
-    color: #18395f;
-  }
-
-  .banner .button + .button {
-    background: rgb(246 245 241 / 10%);
-    color: var(--on-banner);
+  .banner .date,
+  .banner .actions {
+    font-size: 1rem;
   }
 
   /* Headings sit beside their text, which fills the width and keeps lines short enough to read. */
   .page section {
     display: flow-root;
-    margin: 0 var(--edge);
     padding: 2.25rem 0 2.25rem var(--label-column);
     font-size: 1.0625rem;
-  }
-
-  .page section + section {
-    border-top: 1px solid var(--line);
   }
 
   .page section h2 {
@@ -286,15 +286,13 @@ footer {
   }
 
   .shared {
-    display: grid;
     grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
     align-items: start;
     gap: 1.25rem 3rem;
-    padding: 2.5rem var(--edge) 0;
+    padding-top: 2.5rem;
   }
 
   #workouts {
-    display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
     gap: 1.25rem;
   }
@@ -305,11 +303,6 @@ footer {
     row-gap: 2.5rem;
   }
 
-  .shared .card,
-  #app {
-    margin: 0;
-  }
-
   .shared .card {
     padding: 1.5rem;
   }
@@ -317,17 +310,9 @@ footer {
   #app p {
     max-width: 44rem;
   }
-
-  #app .button {
-    margin-top: 0.75rem;
-  }
-
-  footer {
-    padding: 0 var(--edge);
-  }
 }
 
-@media (min-width: 44rem) and (hover: hover) {
+@media (hover: hover) {
   header a:not(.brand):hover {
     background: var(--surface);
   }
@@ -337,7 +322,7 @@ footer {
   }
 }
 
-@media (min-width: 44rem) and (min-height: 40rem) {
+@media (min-height: 40rem) {
   header {
     position: sticky;
     top: 0;
