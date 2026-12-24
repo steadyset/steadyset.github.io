@@ -4,9 +4,13 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>SteadySet: strength tracker for iPhone</title>
-    <meta name="description" content="A free strength tracker for iPhone with no ads, account or paid tier.">
+    <meta name="description" content="A simple strength tracker for iPhone, with no ads, account or paid tier.">
+    <meta property="og:title" content="SteadySet: strength tracker for iPhone">
+    <meta property="og:description" content="A simple strength tracker for iPhone, with no ads, account or paid tier.">
+    <meta property="og:image" content="https://steadyset.github.io/preview.png">
     <link rel="icon" type="image/svg+xml" href="./icon.svg">
     <link rel="stylesheet" href="./style.css">
+    <link rel="stylesheet" href="./home.css">
   </head>
   <body>
     <header>
@@ -16,11 +20,89 @@
       <a href="./support/">Support</a>
     </header>
     <main>
-      <h1>SteadySet</h1>
-      <p>A free strength tracker for iPhone. Plan weekly routines, log sets, time your rests and
-        follow your progress.</p>
-      <p>There are no ads, no account and no paid tier. Your training data is stored on your
-        iPhone.</p>
+      <section class="hero">
+        <div>
+          <h1>Strength training, simply tracked.</h1>
+          <p class="lead">Plan your week, log each set in one tap and follow your progress. Every
+            feature is free.</p>
+          <p class="status">Coming to the App Store for iPhone with iOS 17 or later.</p>
+        </div>
+        <img class="phone" src="./screenshots/logging.webp" width="640" height="1391"
+          alt="A Push Day workout with two bench press sets checked off and a three-minute rest timer.">
+      </section>
+
+      <div class="features">
+        <section>
+          <h2>Start with a plan</h2>
+          <p>Answer a few questions about your goal, schedule and equipment to get a weekly plan, or
+            build your own.</p>
+          <div class="crop"><img class="phone" src="./screenshots/plan.webp" width="640" height="1391" loading="lazy"
+            alt="A suggested plan with exercises, sets, rep ranges and rest times for each day."></div>
+        </section>
+        <section>
+          <h2>Know when to add weight</h2>
+          <p>When every set reaches the top of its rep range, SteadySet suggests an increase. You
+            choose whether to take it.</p>
+          <div class="crop"><img class="phone" src="./screenshots/increase.webp" width="640" height="1391" loading="lazy"
+            alt="A Ready for more weight suggestion with buttons to add 2.5, 5 or 10 pounds."></div>
+        </section>
+        <section>
+          <h2>See your progress</h2>
+          <p>Each exercise has charts of your top set, estimated one-rep max, volume and reps.</p>
+          <div class="crop"><img class="phone" src="./screenshots/progress.webp" width="640" height="1391" loading="lazy"
+            alt="A chart of the top bench press set rising from October to December."></div>
+        </section>
+        <section>
+          <h2>Look back at any workout</h2>
+          <p>Find past sessions in a calendar or a list, or search by routine or exercise.</p>
+          <div class="crop"><img class="phone" src="./screenshots/calendar.webp" width="640" height="1391" loading="lazy"
+            alt="A December calendar with a dot on each workout day, above a list of recent workouts."></div>
+        </section>
+      </div>
+
+      <section>
+        <h2>Also included</h2>
+        <dl class="more">
+          <div>
+            <dt>Rest timer</dt>
+            <dd>Starts after each set and shows on the Lock Screen.</dd>
+          </div>
+          <div>
+            <dt>Daily streak</dt>
+            <dd>Counts planned rest days as well as workouts.</dd>
+          </div>
+          <div>
+            <dt>Widgets</dt>
+            <dd>Today's workout, your streak, your week, recent records and weekly volume.</dd>
+          </div>
+          <div>
+            <dt>More than one gym</dt>
+            <dd>Train somewhere else for a day, with exercises that fit its equipment.</dd>
+          </div>
+          <div>
+            <dt>Shared routines</dt>
+            <dd>Send a routine or a whole week to a friend as a link.</dd>
+          </div>
+          <div>
+            <dt>Apple Health</dt>
+            <dd>Save finished workouts to Health, if you turn it on.</dd>
+          </div>
+        </dl>
+      </section>
+
+      <section class="summary">
+        <h2>Free and private</h2>
+        <p>SteadySet has no ads, no subscription and no account. Your training data is stored on your
+          iPhone and works offline. You can export or delete it at any time.</p>
+        <p><a href="./privacy/">Read the privacy policy</a></p>
+      </section>
     </main>
+    <footer>
+      <p>Screens are from a version before release and show sample data.</p>
+      <p>SteadySet gives general fitness information, not medical advice. Read the
+        <a href="./safety/">health and safety page</a> before you train.</p>
+      <p>Questions: <a href="mailto:steadysetapp@gmail.com">steadysetapp@gmail.com</a>. The code is
+        <a href="https://github.com/keeganirish/SteadySet">public on GitHub</a>.</p>
+    </footer>
   </body>
 </html>
