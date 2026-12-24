@@ -1,6 +1,6 @@
 # steadyset.github.io
 
-The website of [SteadySet](https://github.com/keeganirish/SteadySet), a free strength tracker for
+The website of [Arlis](https://github.com/keeganirish/SteadySet), a free strength tracker for
 iPhone. GitHub Pages publishes `main` at https://steadyset.github.io.
 
 | Path | Page |

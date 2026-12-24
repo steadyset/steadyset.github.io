@@ -57,7 +57,7 @@ function showLink() {
   }
   try {
     const routines = readWorkouts(packed);
-    const note = "Written by the person who sent this link. SteadySet has not checked it.";
+    const note = "Written by the person who sent this link. Arlis has not checked it.";
     const title = routines.length === 1 ? "A workout for you" : `${routines.length} workouts for you`;
     show(title, note, routines.map(routineCard));
   } catch (error) {

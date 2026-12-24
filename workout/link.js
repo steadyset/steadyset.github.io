@@ -1,4 +1,4 @@
-// Reads the workouts packed into a link. The format is ADR 0010 in the SteadySet repository:
+// Reads the workouts packed into a link. The format is ADR 0010 in the app repository:
 // https://github.com/keeganirish/SteadySet/blob/main/docs/adr/0010-pack-shared-workouts-into-links.md
 import { exercises, muscleGroups, equipment } from "./library.js";
 
