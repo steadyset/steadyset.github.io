@@ -31,9 +31,9 @@ body {
   width: min(100%, 18rem);
   height: auto;
   margin: 0 auto;
-  border: 0.375rem solid #121413;
+  border: 0.375rem solid #10141c;
   border-radius: 2.75rem;
-  box-shadow: 0 1rem 2.5rem rgb(18 20 19 / 16%);
+  box-shadow: 0 1rem 2.5rem rgb(16 20 28 / 16%);
 }
 
 .features {
@@ -115,7 +115,7 @@ main > section > h2 {
 
 @media (prefers-color-scheme: dark) {
   .phone {
-    border-color: #3a3e3c;
+    border-color: #38404d;
     box-shadow: none;
   }
 }
