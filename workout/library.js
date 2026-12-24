@@ -1,5 +1,5 @@
 // Links store positions in these lists, so they must match ExerciseLibrary.swift and
-// SharedWorkouts+Packing.swift in the SteadySet repository. tests/library.test.js compares them.
+// SharedWorkouts+Packing.swift in the app repository. tests/library.test.js compares them.
 export const exercises = [
   "Barbell Bench Press",
   "Incline Dumbbell Press",
